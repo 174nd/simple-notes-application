@@ -1,0 +1,30 @@
+<div class="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center">
+  <div class="w-full max-w-3xl p-6 md:p-8">
+    <h1 class="text-2xl md:text-3xl font-semibold mb-6 text-center">
+      Simple Notes
+    </h1>
+
+    <!-- card form -->
+    <div class="mb-6 rounded-xl bg-slate-800/80 p-4 md:p-6 shadow">
+      <app-note-form [submitting]="submitting" (create)="onCreate($event)" />
+    </div>
+
+    <!-- loading state -->
+    <div *ngIf="facade.loading$ | async" class="text-center text-sm text-slate-400">
+      Loading notes...
+    </div>
+
+    <!-- empty state -->
+    <div *ngIf="!(facade.loading$ | async) && facade.totalNotes() == 0"
+      class="mt-4 rounded-lg border border-dashed border-slate-600 bg-slate-800/60 px-4 py-6 text-center text-sm text-slate-400">
+      Belum ada catatan. Tambahkan catatan pertama Anda di atas.
+    </div>
+
+    <!-- notes list -->
+    <div class="mt-4 space-y-3" *ngIf="!(facade.loading$ | async) && facade.totalNotes() > 0">
+      <app-notes-list [notes]="(facade.notes$ | async) ?? []" [loading]="(facade.loading$ | async) ?? false"
+        (delete)="onDelete($event)" />
+
+    </div>
+  </div>
+</div>
